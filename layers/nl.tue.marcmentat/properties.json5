@@ -1,0 +1,20 @@
+{
+  version: "v2.1",
+  name: "nl.tue.marcmentat",
+  description: "Marcmentat image",
+  author: {
+    name: "Dirk van Nunen",
+    email: "d.j.v.nunen@tue.nl"
+  },
+  platform_version: "2",
+  network: {
+    // HTTP(s) hosts that are whitelisted in the proxy
+    // note that the application must be configured to use the proxy or support Windows IE proxy settings
+    //
+    // list of whitelisted hostname:port combinations. Supports * wildcards
+    http_proxy_whitelist: [
+      // 'example.com:443', // (port 443 is HTTPS)
+      '131.155.10.41:*',
+    ],
+  },
+}
