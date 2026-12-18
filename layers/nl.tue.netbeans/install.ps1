@@ -31,7 +31,7 @@ $ProgressPreference = 'SilentlyContinue'
 ## NOTE: Due to limitations in Azure, only TCP and UDP are supported
 ## NOTE: It is recommended to configure any IP address or port as a build parameter. These things tend to change **and** allows you to share your layers with others
 #
-New-NetFirewallRule -DisplayName 'NetBeans Repository' -Direction Outbound -Action Allow -RemoteAddress '104.18.19.12','104.18.18.12' -Protocol TCP -RemotePort Any -Profile Any -ErrorAction Stop
+# New-NetFirewallRule -DisplayName 'allow-ip' -Direction Outbound -Action Allow -RemoteAddress '1.2.3.4' -Protocol TCP -RemotePort 8080 -Profile Any -ErrorAction Stop
 
 # Installing software in this layer
 $scriptLogPrefix = "NetBeans"
@@ -39,6 +39,10 @@ $scriptLogPrefix = "NetBeans"
 Write-Host "${scriptLogPrefix}: Installing JDK"
 & .\Install_Scripts\Install_JDK.ps1
 Write-Host "${scriptLogPrefix}: Done installing JDK"
+
+Write-Host "${scriptLogPrefix}: Installing Cygwin"
+& .\Install_Scripts\Install_Cygwin.ps1
+Write-Host "${scriptLogPrefix}: Done installing Cygwin"
 
 Write-Host "${scriptLogPrefix}: Installing NetBeans"
 & .\Install_Scripts\Install_NetBeans.ps1
